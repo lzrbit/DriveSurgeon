@@ -4,13 +4,16 @@ Files that are not code, published as the dataset https://huggingface.co/dataset
 
 | Folder | Size | Content |
 |---|---|---|
-| `heads/` | 9 MB | submitted weight overrides: `s7_wsp_r3_final.npz` (DriveSurgeon, 265 changed values), `s7_wsp_r1_final.npz` (scenario only), `s7_wsp_r4_final.npz` (cheaper editor), `s7_rand_r1_final.npz` (random search) |
-| `routes/` | 0.7 MB | route XMLs: `_P_S7KP` (practice: cut-in and ordinary), `_F_S7` (12 held-out cut-in), `K_cand` (ordinary candidates; each evaluation's `routes.txt` lists the 141 used) |
-| `final_eval/` | 0.3 MB | per-route outcomes of every held-out evaluation (`outcomes.json`, `routes.txt`) |
-| `session_r3/` | 50 KB | the main session: task text, the agent's notes and report, and the scripts it wrote (`scene_edit.py` computes the submitted edit) |
+| `heads/` | 9 MB | submitted weight overrides: DriveSurgeon (`s7_wsp_r3_final.npz`, 265 changed values), scenario only, cheaper editor, random search |
+| `routes/` | 1 MB | route XMLs: practice (`_P_S7KP`), 12 held-out cut-in routes (`_F_S7`), ordinary candidates (`K_cand`) |
+| `final_eval/` | 0.3 MB | per-route outcomes of every held-out evaluation |
+| `sessions/` | 200 MB | the five CARLA sessions: agent workspace (task, recorded features, notes, scripts, candidates), broker ledger and archive, agent event log |
+| `recordings/` | 30 MB | per-step signals of the recorded re-runs behind the case-study figures |
+| `videos/` | 18 MB | clips shown on the project page |
 
-Not included: the TransFuser v6 checkpoint (get it from LEAD), CARLA, Bench2Drive. The MetaDrive policies, test seeds
-and session logs, the full broker ledgers and the recorded videos are larger and will be added as a separate dataset.
+Not included: the TransFuser v6 checkpoint (get it from LEAD), CARLA, Bench2Drive, and the MetaDrive sessions (not
+released yet). The dataset card describes the strings that were replaced for release;
+`python3 analysis/verify_ledger.py <session>/broker/ledger.jsonl` checks a ledger's hash chain.
 
 To re-evaluate an edit: put `routes/` under `$WSP_ROOT/data/sims/wspad_routes/`, a head under
 `$WSP_ROOT/data/outputs/final_eval/cands/`, then follow step 4 of `REPRODUCE.md`.
