@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "DriveSurgeon: code for repairing driving policies by weight space editing"
+type: software
+license: MIT
+repository-code: "https://github.com/lzrbit/DriveSurgeon"
+url: "https://lzrbit.github.io/DriveSurgeon/"
+authors:
+  - given-names: Zirui
+    family-names: Li
+  - given-names: Zhiqi
+    family-names: Mao
+  - given-names: Dongming
+    family-names: Wu
+  - given-names: Qihang
+    family-names: Huang
+  - given-names: Zhan
+    family-names: Chen
+  - given-names: Zhidong
+    family-names: Wang
+  - given-names: Zitong
+    family-names: Shan
+  - given-names: Ziwei
+    family-names: Liu
+  - given-names: Chen
+    family-names: Lv
+preferred-citation:
+  type: article
+  title: "DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing"
+  authors:
+    - given-names: Zirui
+      family-names: Li
+    - given-names: Zhiqi
+      family-names: Mao
+    - given-names: Dongming
+      family-names: Wu
+    - given-names: Qihang
+      family-names: Huang
+    - given-names: Zhan
+      family-names: Chen
+    - given-names: Zhidong
+      family-names: Wang
+    - given-names: Zitong
+      family-names: Shan
+    - given-names: Ziwei
+      family-names: Liu
+    - given-names: Chen
+      family-names: Lv
+  journal: "IEEE Robotics and Automation Letters"
+  notes: "In preparation."

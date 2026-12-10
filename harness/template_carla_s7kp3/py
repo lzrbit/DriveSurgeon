@@ -1,0 +1,4 @@
+#!/bin/sh
+# Python used by the agent sandbox (numpy + scipy). Override with WSP_AGENT_PYTHON at launch time.
+PY=${WSP_AGENT_PYTHON:-/opt/miniconda3/bin/python3}  # keep in sync with WSP_PY_PREFIX; [ -x "$PY" ] || PY=python3
+exec "$PY" "$@"

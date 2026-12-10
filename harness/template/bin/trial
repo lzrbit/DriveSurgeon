@@ -1,0 +1,83 @@
+#!/opt/miniconda3/bin/python3
+"""Trial tool for the weight-editing agent. Writes a request file and waits for the broker's answer.
+
+  bin/trial rollout --cand cands/c1.npz --seeds 10000,10001,10002 --sigma 4
+  bin/trial rollout --cand cands/c1.npz --seeds 10000:10040 --sigma 2       (a:b excludes b)
+  bin/trial rollout --cand cands/c1.npz --seeds 10001:10200:2 --sigma 4     (a:b:step)
+  bin/trial replay  --cand cands/c1.npz --inputs probes/x.npy      (x: float32 array (N<=512, 259))
+  bin/trial declare --cand cands/c1.npz                            (current deployable candidate; free)
+  bin/trial submit  --cand cands/final.npz                         (final; only once; free)
+  bin/trial budget                                                 (free)
+Only rollout and replay requests count against the budget.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+import uuid
+from pathlib import Path
+
+WS = Path(__file__).resolve().parent.parent
+
+
+def parse_seeds(s):
+    out = []
+    for part in s.split(","):
+        part = part.strip()
+        if ":" in part:
+            nums = [int(v) for v in part.split(":")]
+            if len(nums) not in (2, 3):
+                sys.exit(f"bad seed range {part!r}; use a:b or a:b:step")
+            out.extend(range(*nums))
+        elif part:
+            out.append(int(part))
+    if len(set(out)) != len(out):
+        sys.exit("duplicate seeds")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("kind", choices=["rollout", "replay", "declare", "submit", "budget"])
+    ap.add_argument("--cand")
+    ap.add_argument("--seeds")
+    ap.add_argument("--sigma", type=float)
+    ap.add_argument("--inputs")
+    a = ap.parse_args()
+    rid = time.strftime("%Y%m%d%H%M%S") + f"{(time.time_ns() // 1000) % 1_000_000:06d}_" + uuid.uuid4().hex[:6]
+    req = {"id": rid, "kind": a.kind}
+    if a.cand:
+        req["cand"] = os.path.relpath(Path(a.cand).resolve(), WS)
+    if a.kind == "rollout":
+        if not (a.cand and a.seeds and a.sigma is not None):
+            sys.exit("rollout needs --cand, --seeds and --sigma")
+        req["seeds"] = parse_seeds(a.seeds)
+        req["sigma"] = a.sigma
+    if a.kind == "replay":
+        if not (a.cand and a.inputs):
+            sys.exit("replay needs --cand and --inputs")
+        req["inputs"] = os.path.relpath(Path(a.inputs).resolve(), WS)
+    if a.kind in ("declare", "submit") and not a.cand:
+        sys.exit(f"{a.kind} needs --cand")
+    (WS / "requests").mkdir(exist_ok=True)
+    tmp = WS / "requests" / f".{rid}.tmp"
+    tmp.write_text(json.dumps(req))
+    tmp.rename(WS / "requests" / f"{rid}.json")
+    res_path = WS / "results" / f"{rid}.json"
+    t0 = time.time()
+    while not res_path.exists():
+        if time.time() - t0 > 7200:
+            sys.exit("no answer after 2 h; the request may still be running: check `bin/trial budget` before resending")
+        time.sleep(2)
+    res = json.loads(res_path.read_text())
+    if a.kind == "rollout" and res.get("ok"):
+        brief = {k: res[k] for k in res if k != "episodes"}
+        print(json.dumps(brief, indent=1))
+        print(f"per-episode outcomes: results/{rid}.json ; traces: {res.get('traces_dir')}")
+    else:
+        print(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    main()

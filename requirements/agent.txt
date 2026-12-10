@@ -1,0 +1,7 @@
+# LLM machine: the agent sandbox, the broker and the analysis scripts (tested: Python 3.12, numpy 2.4, scipy 1.17).
+numpy>=1.26
+scipy>=1.11
+# analysis/ only:
+matplotlib>=3.8
+pillow>=10
+# Codex CLI is installed separately (tested 0.162) and must be logged in with a ChatGPT subscription, not an API key.

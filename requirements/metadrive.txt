@@ -1,0 +1,10 @@
+# GPU server, MetaDrive pilot ($WSP_ROOT/envs/wspad, Python 3.10). Tested versions.
+metadrive-simulator==0.4.3
+panda3d==1.10.13
+gymnasium==1.4.0
+torch==2.8.0
+numpy==2.2.6
+scipy==1.15.3
+opencv-python
+pillow
+matplotlib

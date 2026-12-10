@@ -1,0 +1,10 @@
+config/wsp.env
+__pycache__/
+*.pyc
+.DS_Store
+paper/
+*.npz
+*.pth
+*.pt
+*.mp4
+*.log
