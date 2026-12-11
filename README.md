@@ -4,6 +4,10 @@ Code for **"DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weigh
 
 [Project page](https://lzrbit.github.io/DriveSurgeon/) | [Released artefacts](https://huggingface.co/datasets/lzrbit/DriveSurgeon) (submitted edits, routes, per-route outcomes, the main session's notes)
 
+[![DriveSurgeon overview video, two minutes with voice-over; click to play](docs/media/overview_video.jpg)](https://lzrbit.github.io/DriveSurgeon/assets/videos/DriveSurgeon_promo.mp4)
+
+*Two-minute overview with voice-over. Click the image to play it, or watch it on the [project page](https://lzrbit.github.io/DriveSurgeon/#video).*
+
 An LLM agent (Codex CLI) repairs a frozen, camera-based driving policy by **reading and directly editing its weights**.
 It uses no gradients and no expert labels from the target domain. It has a small budget of closed-loop practice
 rollouts, and it is evaluated on held-out routes and towns it never sees.
